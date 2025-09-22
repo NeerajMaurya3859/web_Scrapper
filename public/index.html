@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dynamic Web Scraper</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto;background: #e11818; }
+    textarea, input{ width: 100%; margin-top: 10px; padding: 10px; }
+    button {width:100%;margin-top: 10px;padding:10px;}
+    pre { background: #f1eded; padding: 10px; white-space: pre-wrap; word-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <h1>🌐 Dynamic Web Scraper</h1>
+  <input type="text" id="urlInput" placeholder="Enter website URL (e.g. https://example.com)">
+  <button onclick="scrape()">Scrape</button>
+  <h2>Scraped Text</h2>
+  <pre id="output"></pre>
+  <h2>Found Links</h2>
+  <pre id="links"></pre>
+  <!-- <h2>Found Images</h2>
+  <div id="Images" class="image-grid"></div> -->
+  <script>
+    async function scrape() {
+      const url = document.getElementById("urlInput").value;
+      if (!url) return alert("Please enter a URL");
+
+      document.getElementById("output").textContent = "Loading...";
+      document.getElementById("links").textContent = "";
+      // document.getElementById("images").innerHTML="";
+      try {
+        const res = await fetch("/scrape", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url })
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+          document.getElementById("output").textContent = "Error: " + data.error;
+          return;
+        }
+
+        document.getElementById("output").textContent = data.text;
+        document.getElementById("links").textContent = data.links.join("\n");
+    
+        // const imgContainer=document.getElementById("images");
+        // data.images.forEach(src=>{
+        //     const img=document.createElement("img");
+        //     img.src=src;
+        //     imgContainer.appendChild(img)
+        // });
+    
+    } catch (err) {
+        document.getElementById("output").textContent = "Failed to scrape site.";
+      }
+    }
+  </script>
+</body>
+</html>
