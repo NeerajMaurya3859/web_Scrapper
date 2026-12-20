@@ -12,5 +12,12 @@ def run_command(user_input):
     shell=True,
     capture_output=True
   )
+import subprocess
 
+def check_command(user_input):
+  return subprocess.run(
+    user_input,
+    shell=True,
+    capture_output=True
+  )
 #Testing PR Sentinel webhook integration
