@@ -4,4 +4,13 @@ def calculate_total(price,quantity):
 total=calculate_total(100,2)
 print(total)
 
+import subprocess
+
+def run_command(user_input):
+  return subprocess.run(
+    user_input,
+    shell=True,
+    capture_output=True
+  )
+
 #Testing PR Sentinel webhook integration
